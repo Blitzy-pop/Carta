@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para Alexa ❤️</title>
+
+<!-- Fuente Lora -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<!-- Favicon -->
+<link rel="icon" type="image/x-icon" href="heart-icon.ico">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Lora',serif;overflow:hidden;
+background:linear-gradient(135deg,#ffd6e7,#ffc2dc,#ffe9f3);height:100vh}
+body:before{content:"";position:fixed;inset:0;
+background:radial-gradient(circle at 20% 30%,#fff8,transparent 30%),
+radial-gradient(circle at 80% 70%,#fff7,transparent 25%)}
+#bg,.clicks{position:fixed;inset:0;pointer-events:none}
+.heart{position:absolute;color:#ff4f88;animation:float linear forwards}
+@keyframes float{from{transform:translateY(110vh) scale(.6)}
+to{transform:translateY(-20vh) scale(1.2);opacity:0}}
+.wrap{height:100%;display:flex;align-items:center;justify-content:center;padding:5vh 5vw}
+.card{
+  width:100%;max-width:900px;
+  background:#ffffffcc;
+  backdrop-filter:blur(10px);
+  border-radius:30px;
+  padding:6vh 4vw;
+  box-shadow:0 20px 60px #0002;
+  text-align:center;
+  position:relative;
+}
+h1{color:#ff4f88;font-size:2.2em;margin:0;font-family:'Lora',serif}
+.carta-img{width:60%;max-width:300px;margin:5vh auto;animation:pulse 2.5s infinite}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+  100%{transform:scale(1)}
+}
+button{
+  background:#ff77a9;border:none;color:#fff;
+  padding:14px 28px;border-radius:14px;
+  margin:12px;font-size:16px;cursor:pointer;
+  transition:.3s;font-family:'Lora',serif
+}
+button:hover{transform:translateY(-3px);background:#ff5d98}
+
+/* Overlay layout estilo carta */
+.overlay{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  width:100%;height:100%;
+  background:linear-gradient(135deg,#ffffff,#fffde7);
+  border-radius:20px;box-shadow:0 20px 40px #0003;
+  padding:6vh 4vw;
+  overflow-y:auto;
+  opacity:0;transition:transform 0.8s ease,opacity 0.8s ease;
+  z-index:10;
+}
+/* Difuminado superior e inferior en el layout */
+.overlay:before,
+.overlay:after{
+  content:"";
+  position:sticky;
+  left:0;right:0;
+  height:60px;
+  pointer-events:none;
+  z-index:20;
+}
+.overlay:before{
+  top:0;
+  background:linear-gradient(to bottom,rgba(255,255,255,0.95),transparent);
+}
+.overlay:after{
+  bottom:0;
+  background:linear-gradient(to top,rgba(255,255,255,0.95),transparent);
+}
+.overlay.show{
+  transform:translate(-50%,-50%) scale(1);
+  opacity:1;
+}
+.overlay h2{color:#ff4f88;font-family:'Lora',serif;margin-top:0}
+
+/* Imagen cuadrada con esquinas redondeadas */
+.scroll-image img{
+  width:100%;
+  max-width:400px;
+  margin:40px auto;
+  display:block;
+  border-radius:20px;
+  background:#000;
+}
+</style>
+</head>
+<body>
+<div id="bg"></div><div class="clicks" id="clicks"></div>
+<div class="wrap"><div class="card">
+<h1>Para Alexa ❤️</h1>
+
+<img src="Carta.png" alt="Carta" class="carta-img">
+
+<div>
+<button onclick="document.getElementById('overlay').classList.add('show')">Abrir carta</button>
+</div>
+
+<!-- Overlay dentro del card -->
+<div id="overlay" class="overlay">
+  <h2>Para tiii ❤️</h2>
+  <p>
+    Hay algo de ti que me gusta mucho y ni siquiera tiene que ver con lo bonita que eres aunque tus ojos siempre logran robarme la atención, creo que lo que más me enamora es la persona que eres, la forma en la que haces sentir bien a quienes te rodean, tu manera de ver las cosas y esa calma que transmites sin darte cuenta. Eres como esos lugares a los que llegas una vez y desde entonces siempre quieres volver porque se sienten como lindos, ¿sabes?.
+  </p>
+  <p>
+    A veces pienso que conocerte fue de esas casualidades que parecen pequeñas pero terminan cambiando todo, porque desde que llegaste los días tienen algo diferente y hasta los momentos más simples contigo se sienten especiales. Y creo que eso es lo que más amo de ti: que eres una persona increíble sin tener que intentar serlo. Ti amuuu mucho.
+  </p>
+
+  <!-- Imagen final normal, cuadrada con esquinas redondeadas -->
+  <div class="scroll-image">
+    <img src="Dibujo.png" alt="Dibujo">
+  </div>
+
+  <div>
+    <button onclick="document.getElementById('overlay').classList.remove('show')">Salir</button>
+  </div>
+</div>
+
+</div></div>
+
+<script>
+const bg=document.getElementById('bg');
+function makeBg(){
+ let h=document.createElement('div');
+ h.className='heart';h.innerHTML='❤';
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(12+Math.random()*30)+'px';
+ h.style.animationDuration=(8+Math.random()*8)+'s';
+ bg.appendChild(h);
+ setTimeout(()=>h.remove(),17000)
+}
+setInterval(makeBg,250);
+
+document.addEventListener('click',e=>{
+ for(let i=0;i<10;i++){
+   let h=document.createElement('div');
+   h.className='heart';h.innerHTML='❤';
+   h.style.left=(e.clientX+(Math.random()*80-40))+'px';
+   h.style.top=(e.clientY+(Math.random()*40-20))+'px';
+   h.style.position='fixed';
+   h.style.animation='burst 1.5s forwards';
+   h.style.setProperty('--x',(Math.random()*200-100)+'px');
+   document.getElementById('clicks').appendChild(h);
+   setTimeout(()=>h.remove(),1500);
+ }
+});
+const st=document.createElement('style');
+st.textContent='@keyframes burst{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--x),-180px) scale(1.4);opacity:0}}';
+document.head.appendChild(st);
+</script>
+</body>
+</html>
